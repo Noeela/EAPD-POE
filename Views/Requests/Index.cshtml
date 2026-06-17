@@ -1,0 +1,57 @@
+﻿@model List<GLMS.Models.ServiceRequest>
+@{
+    ViewData["Title"] = "Service Requests";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-truck me-2"></i>Service Requests</h2>
+    <a href="/Requests/Create" class="btn btn-primary">
+        <i class="fas fa-plus me-2"></i>New Service Request
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Contract</th>
+                    <th>Description</th>
+                    <th>Cost (USD)</th>
+                    <th>Cost (ZAR)</th>
+                    <th>Status</th>
+                    <th>Request Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">
+                            <i class="fas fa-clipboard-list fa-2x mb-2 d-block"></i>
+                            No service requests found. Click "New Service Request" to create one.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var request in Model)
+                    {
+                        <tr>
+                            <td>@request.Id</td>
+                            <td>@request.Contract?.ClientName</td>
+                            <td>@(request.Description?.Length > 50 ? request.Description.Substring(0, 50) + "..." : request.Description)</td>
+                            <td>$@request.CostUSD.ToString("N2")</td>
+                            <td>R@request.CostZAR.ToString("N2")</td>
+                            <td>
+                                <span class="status-badge status-@request.Status">@request.Status</span>
+                            </td>
+                            <td>@request.RequestDate.ToString("yyyy-MM-dd")</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,43 @@
+﻿@model GLMS.Models.Contract
+@{
+    ViewData["Title"] = "Contract Details";
+}
+
+<div class="card">
+    <div class="card-header">
+        <h3>Contract Details</h3>
+    </div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Client Name:</dt>
+            <dd class="col-sm-9">@Model.ClientName</dd>
+
+            <dt class="col-sm-3">Start Date:</dt>
+            <dd class="col-sm-9">@Model.StartDate.ToString("yyyy-MM-dd")</dd>
+
+            <dt class="col-sm-3">End Date:</dt>
+            <dd class="col-sm-9">@Model.EndDate.ToString("yyyy-MM-dd")</dd>
+
+            <dt class="col-sm-3">Status:</dt>
+            <dd class="col-sm-9">
+                <span class="status-badge status-@Model.Status">@Model.Status</span>
+            </dd>
+
+            <dt class="col-sm-3">Service Level:</dt>
+            <dd class="col-sm-9">@(string.IsNullOrEmpty(Model.ServiceLevel) ? "Standard" : Model.ServiceLevel)</dd>
+
+            @if (!string.IsNullOrEmpty(Model.FilePath))
+            {
+                <dt class="col-sm-3">Agreement:</dt>
+                <dd class="col-sm-9">
+                    <a href="@Model.FilePath" target="_blank" class="btn btn-sm btn-primary">
+                        <i class="fas fa-file-pdf"></i> View PDF
+                    </a>
+                </dd>
+            }
+        </dl>
+    </div>
+    <div class="card-footer">
+        <a href="/Contracts" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>

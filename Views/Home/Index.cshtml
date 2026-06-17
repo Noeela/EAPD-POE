@@ -1,0 +1,193 @@
+﻿@{
+    ViewData["Title"] = "Home - GLMS";
+}
+
+<div class="container mt-4">
+    <!-- Hero Section -->
+    <div class="card bg-gradient mb-5" style="background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);">
+        <div class="card-body text-white p-5">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="display-3 fw-bold mb-3">
+                        <i class="fas fa-globe-africa me-3"></i>GLMS
+                    </h1>
+                    <h2 class="h3 mb-3">Global Logistics Management System</h2>
+                    <p class="lead mb-4">Enterprise-grade solution for international freight management, contract tracking, and financial integration.</p>
+                    <div class="d-flex gap-3">
+                        <a href="/Contracts" class="btn btn-light btn-lg">
+                            <i class="fas fa-file-contract me-2"></i>View Contracts
+                        </a>
+                        <a href="/Requests" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-truck me-2"></i>Service Requests
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center d-none d-md-block">
+                    <i class="fas fa-shipping-fast fa-5x"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body p-4">
+                    <h3 class="card-title mb-4">
+                        <i class="fas fa-info-circle me-2" style="color: #2c3e50;"></i>
+                        About GLMS
+                    </h3>
+                    <p class="lead mb-3">
+                        TechMove Logistics presents the <strong>Global Logistics Management System (GLMS)</strong> -
+                        a comprehensive platform designed to streamline international freight operations,
+                        contract management, and financial reconciliation.
+                    </p>
+                    <p class="mb-0">
+                        GLMS replaces outdated manual processes with a centralized, automated system that ensures
+                        compliance, reduces errors, and improves operational efficiency across your global logistics network.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Key Features Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h3 class="mb-4">
+                <i class="fas fa-star me-2" style="color: #2c3e50;"></i>
+                Key Features
+            </h3>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="fas fa-file-signature fa-3x mb-3" style="color: #2c3e50;"></i>
+                    <h5 class="card-title">Contract Management</h5>
+                    <p class="card-text">Centralized repository for legal agreements with automated status tracking (Draft, Active, Expired, On Hold).</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="fas fa-clipboard-list fa-3x mb-3" style="color: #2c3e50;"></i>
+                    <h5 class="card-title">Service Requests</h5>
+                    <p class="card-text">Create and track logistics service requests linked to valid, active contracts with full validation.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="fas fa-chart-line fa-3x mb-3" style="color: #2c3e50;"></i>
+                    <h5 class="card-title">Financial Integration</h5>
+                    <p class="card-text">Real-time currency conversion using live exchange rate APIs for accurate international billing.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="fas fa-search fa-3x mb-3" style="color: #2c3e50;"></i>
+                    <h5 class="card-title">Advanced Search</h5>
+                    <p class="card-text">Powerful LINQ-based filtering by date range, status, and other criteria for quick access.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Overview Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body p-4">
+                    <h4 class="mb-4">
+                        <i class="fas fa-chart-pie me-2" style="color: #2c3e50;"></i>
+                        System Overview
+                    </h4>
+                    <div class="row text-center">
+                        <div class="col-md-4 mb-3 mb-md-0">
+                            <div class="p-3" style="background: #ecf0f1; border-radius: 10px;">
+                                <i class="fas fa-building fa-2x mb-2" style="color: #2c3e50;"></i>
+                                <h2 class="mb-0" id="clientCount">-</h2>
+                                <p class="mb-0 text-muted">Active Clients</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3 mb-md-0">
+                            <div class="p-3" style="background: #ecf0f1; border-radius: 10px;">
+                                <i class="fas fa-file-contract fa-2x mb-2" style="color: #2c3e50;"></i>
+                                <h2 class="mb-0" id="contractCount">-</h2>
+                                <p class="mb-0 text-muted">Active Contracts</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3" style="background: #ecf0f1; border-radius: 10px;">
+                                <i class="fas fa-tasks fa-2x mb-2" style="color: #2c3e50;"></i>
+                                <h2 class="mb-0" id="requestCount">-</h2>
+                                <p class="mb-0 text-muted">Service Requests</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions Section -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body p-4">
+                    <h4 class="mb-4">
+                        <i class="fas fa-bolt me-2" style="color: #2c3e50;"></i>
+                        Quick Actions
+                    </h4>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="/Contracts/Create" class="btn btn-primary">
+                            <i class="fas fa-plus me-2"></i>Create New Contract
+                        </a>
+                        <a href="/Requests/Create" class="btn btn-primary">
+                            <i class="fas fa-plus-circle me-2"></i>Create Service Request
+                        </a>
+                        <a href="/Clients/Create" class="btn btn-primary">
+                            <i class="fas fa-user-plus me-2"></i>Add New Client
+                        </a>
+                        <a href="/Contracts" class="btn btn-outline-secondary">
+                            <i class="fas fa-search me-2"></i>Browse Contracts
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Load statistics on page load
+        $(document).ready(function() {
+            $.ajax({
+                url: '/Home/GetStatistics',
+                method: 'GET',
+                success: function(data) {
+                    $('#clientCount').text(data.clients);
+                    $('#contractCount').text(data.activeContracts);
+                    $('#requestCount').text(data.serviceRequests);
+                },
+                error: function() {
+                    $('#clientCount').text('0');
+                    $('#contractCount').text('0');
+                    $('#requestCount').text('0');
+                }
+            });
+        });
+    </script>
+}

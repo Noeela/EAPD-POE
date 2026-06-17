@@ -1,0 +1,105 @@
+﻿@model GLMS.Models.Contract
+@{
+    ViewData["Title"] = "Create Contract";
+    var clients = ViewBag.Clients as List<GLMS.Models.Client>;
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <h3 class="card-title mb-4">
+                    <i class="fas fa-file-signature me-2"></i>Create New Contract
+                </h3>
+
+                <form method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label asp-for="ClientName" class="form-label">Client Name *</label>
+                        <input asp-for="ClientName" class="form-control" placeholder="Enter client name" required />
+                        <span asp-validation-for="ClientName" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ClientId" class="form-label">Select Client (Optional)</label>
+                        <select asp-for="ClientId" class="form-select">
+                            <option value="0">-- Or select existing client --</option>
+                            @if (clients != null)
+                            {
+                                foreach (var client in clients)
+                                {
+                                    <option value="@client.Id">@client.Name - @client.Region</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label asp-for="StartDate" class="form-label">Start Date *</label>
+                                <input asp-for="StartDate" type="date" class="form-control" required />
+                                <span asp-validation-for="StartDate" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label asp-for="EndDate" class="form-label">End Date *</label>
+                                <input asp-for="EndDate" type="date" class="form-control" required />
+                                <span asp-validation-for="EndDate" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Status" class="form-label">Status *</label>
+                        <select asp-for="Status" class="form-select" required>
+                            <option value="Draft">Draft</option>
+                            <option value="Active">Active</option>
+                            <option value="Expired">Expired</option>
+                            <option value="OnHold">On Hold</option>
+                        </select>
+                        <span asp-validation-for="Status" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ServiceLevel" class="form-label">Service Level</label>
+                        <select asp-for="ServiceLevel" class="form-select">
+                            <option value="Standard">Standard</option>
+                            <option value="Premium">Premium</option>
+                            <option value="Enterprise">Enterprise</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Signed Agreement (PDF) *</label>
+                        <input type="file" name="file" class="form-control" accept=".pdf" required />
+                        <small class="text-muted">Only PDF files are allowed</small>
+                        <span class="text-danger" id="fileError"></span>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="/Contracts" class="btn btn-secondary me-md-2">Cancel</a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-1"></i>Create Contract
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // File validation
+        document.querySelector('input[type="file"]').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file && !file.name.toLowerCase().endsWith('.pdf')) {
+                document.getElementById('fileError').textContent = 'Only PDF files are allowed!';
+                e.target.value = '';
+            } else {
+                document.getElementById('fileError').textContent = '';
+            }
+        });
+    </script>
+}

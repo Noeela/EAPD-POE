@@ -1,0 +1,57 @@
+﻿@model GLMS.Models.Client
+@{
+    ViewData["Title"] = "Add New Client";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h3 class="card-title mb-4">
+                    <i class="fas fa-user-plus me-2"></i>Add New Client
+                </h3>
+
+                <form method="post">
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label">Client Name *</label>
+                        <input asp-for="Name" class="form-control" placeholder="Enter client name" required />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ContactDetails" class="form-label">Contact Details *</label>
+                        <input asp-for="ContactDetails" class="form-control" placeholder="Email or Phone" required />
+                        <span asp-validation-for="ContactDetails" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Region" class="form-label">Region *</label>
+                        <select asp-for="Region" class="form-select" required>
+                            <option value="">Select Region</option>
+                            <option>North America</option>
+                            <option>South America</option>
+                            <option>Europe</option>
+                            <option>Asia</option>
+                            <option>Africa</option>
+                            <option>Australia</option>
+                        </select>
+                        <span asp-validation-for="Region" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="/Clients" class="btn btn-secondary me-md-2">Cancel</a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-1"></i>Create Client
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
